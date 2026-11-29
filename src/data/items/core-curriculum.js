@@ -60,8 +60,8 @@ const CORE_CURRICULUM = [
    prereq:"OS & concurrency; algorithms.",
    topics:["The network stack & encapsulation","RPC & serialization","Bandwidth, latency & tail latency","Consistency, replication & consensus","Failure models & fault tolerance","Collective communication (all-reduce) at a systems level"],
    mastery:["Trace what happens across the network on an RPC, end to end","Explain a consistency model and when it is needed","Reason about why a distributed job stalls (stragglers, comms, contention)","Explain how all-reduce maps to bandwidth and topology"],
-   artifact:"A small fault-tolerant distributed exercise (e.g. a 6.824-style replicated key/value store, or a working all-reduce) with a note on its consistency and failure assumptions.",
-   resources:[{t:'MIT 6.824 — Distributed Systems',u:'https://pdos.csail.mit.edu/6.824/'},{t:'Computer Networking: A Top-Down Approach — Kurose & Ross'}]}},
+   artifact:"A small fault-tolerant distributed exercise (e.g. a 6.5840-style replicated key/value store, or a working all-reduce) with a note on its consistency and failure assumptions.",
+   resources:[{t:'MIT 6.5840 (formerly 6.824) — Distributed Systems',u:'https://pdos.csail.mit.edu/6.5840/'},{t:'Computer Networking: A Top-Down Approach — Kurose & Ross'}]}},
  {id:'p1-proj', ph:'p1', type:'project', t:'From scratch: PCA + linear/logistic regression + gradient descent (derive the gradients)'},
 
  // ---------------- PHASE 2 ----------------
@@ -150,15 +150,15 @@ const CORE_CURRICULUM = [
  {id:'p4-proj', ph:'p4', type:'project', t:'Implement DQN and PPO from scratch; solve classic-control benchmarks; ablate what stabilizes training'},
 
  // ---------------- PHASE 5 — FM/LLM/systems ----------------
- {id:'p5-cs336', ph:'p5', type:'course', major:true, layer:'pretrain', t:'Stanford CS336 — Language Modeling from Scratch', m:'flagship: tokenizer→MoE→Triton→parallelism→scaling→inference→RLHF', u:'https://stanford-cs336.github.io/spring2025/',
+ {id:'p5-cs336', ph:'p5', type:'course', major:true, layer:'pretrain', t:'Stanford CS336 — Language Modeling from Scratch', m:'flagship: tokenizer→MoE→Triton→parallelism→scaling→inference→RLHF', u:'https://cs336.stanford.edu/',
   detail:{why:"The single most important applied course of the last two years: you build a real LLM end-to-end with minimal scaffolding, touching every layer from tokenization to alignment. It is the fastest route from 'understands DL' to 'operates at the frontier.'",
    prereq:"Deep learning core; strong Python; the RL phase (for the alignment lectures).",
    topics:["Tokenization (BPE)","Transformer architecture & hyperparameters","Mixture-of-experts","GPUs, Triton kernels","Data / tensor / pipeline parallelism","Scaling laws","Inference & serving","Evaluation","Data curation","Alignment: SFT, RLHF, RL"],
    mastery:["Implement a tokenizer, transformer, and training loop from scratch","Explain the parallelism strategy needed for a given model/GPU budget","Fit and interpret a scaling law on your own runs","Post-train a base model with SFT and a preference method"],
-   artifact:"Complete CS336 A1–A5 (or equivalent): a pre-trained small LM you then post-train with SFT + DPO.",
+   artifact:"Complete CS336 A1–A5 (or equivalent; in Spring 2026, A5 centres on reasoning RL with GRPO and the RLHF supplement is optional): a pre-trained small LM you then post-train with SFT + DPO.",
    resources:[{t:'CS336 lectures on YouTube (Stanford Online)',u:'https://www.youtube.com/@stanfordonline'},{t:'Build a Large Language Model (From Scratch) — Raschka'}]}},
  {id:'p5-cs324', ph:'p5', type:'course', layer:'pretrain', t:'Stanford CS324 — Large Language Models', u:'https://stanford-cs324.github.io/winter2022/'},
- {id:'p5-6594', ph:'p5', type:'course', layer:'inference', t:'MIT 6.5940 — TinyML & Efficient Deep Learning (Han)', m:'quantization, pruning, efficient inference', u:'https://hanlab.mit.edu/courses/2024-fall-65940', verify:true},
+ {id:'p5-6594', ph:'p5', type:'course', layer:'inference', t:'MIT 6.5940 — TinyML & Efficient Deep Learning (Han)', m:'quantization, pruning, efficient inference', u:'https://hanlab.mit.edu/courses/2026-fall-65940'},
  {id:'p5-chip', ph:'p5', type:'book', layer:'evalsci', t:'Designing Machine Learning Systems — Chip Huyen'},
  {id:'p5-mlops', ph:'p5', type:'course', layer:'evalsci', t:'Chip Huyen — MLOps guide', u:'https://huyenchip.com/mlops/'},
  {id:'p5-gpt3', ph:'p5', type:'paper', cur:'LANDMARK', seq:'scaling', layer:'pretrain', t:'Language Models are Few-Shot Learners (GPT-3) — Brown et al. 2020', u:'https://arxiv.org/abs/2005.14165',

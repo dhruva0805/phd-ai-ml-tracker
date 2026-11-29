@@ -713,8 +713,8 @@
         prereq: "OS & concurrency; algorithms.",
         topics: ["The network stack & encapsulation", "RPC & serialization", "Bandwidth, latency & tail latency", "Consistency, replication & consensus", "Failure models & fault tolerance", "Collective communication (all-reduce) at a systems level"],
         mastery: ["Trace what happens across the network on an RPC, end to end", "Explain a consistency model and when it is needed", "Reason about why a distributed job stalls (stragglers, comms, contention)", "Explain how all-reduce maps to bandwidth and topology"],
-        artifact: "A small fault-tolerant distributed exercise (e.g. a 6.824-style replicated key/value store, or a working all-reduce) with a note on its consistency and failure assumptions.",
-        resources: [{ t: "MIT 6.824 \u2014 Distributed Systems", u: "https://pdos.csail.mit.edu/6.824/" }, { t: "Computer Networking: A Top-Down Approach \u2014 Kurose & Ross" }]
+        artifact: "A small fault-tolerant distributed exercise (e.g. a 6.5840-style replicated key/value store, or a working all-reduce) with a note on its consistency and failure assumptions.",
+        resources: [{ t: "MIT 6.5840 (formerly 6.824) \u2014 Distributed Systems", u: "https://pdos.csail.mit.edu/6.5840/" }, { t: "Computer Networking: A Top-Down Approach \u2014 Kurose & Ross" }]
       }
     },
     { id: "p1-proj", ph: "p1", type: "project", t: "From scratch: PCA + linear/logistic regression + gradient descent (derive the gradients)" },
@@ -927,18 +927,18 @@
       layer: "pretrain",
       t: "Stanford CS336 \u2014 Language Modeling from Scratch",
       m: "flagship: tokenizer\u2192MoE\u2192Triton\u2192parallelism\u2192scaling\u2192inference\u2192RLHF",
-      u: "https://stanford-cs336.github.io/spring2025/",
+      u: "https://cs336.stanford.edu/",
       detail: {
         why: "The single most important applied course of the last two years: you build a real LLM end-to-end with minimal scaffolding, touching every layer from tokenization to alignment. It is the fastest route from 'understands DL' to 'operates at the frontier.'",
         prereq: "Deep learning core; strong Python; the RL phase (for the alignment lectures).",
         topics: ["Tokenization (BPE)", "Transformer architecture & hyperparameters", "Mixture-of-experts", "GPUs, Triton kernels", "Data / tensor / pipeline parallelism", "Scaling laws", "Inference & serving", "Evaluation", "Data curation", "Alignment: SFT, RLHF, RL"],
         mastery: ["Implement a tokenizer, transformer, and training loop from scratch", "Explain the parallelism strategy needed for a given model/GPU budget", "Fit and interpret a scaling law on your own runs", "Post-train a base model with SFT and a preference method"],
-        artifact: "Complete CS336 A1\u2013A5 (or equivalent): a pre-trained small LM you then post-train with SFT + DPO.",
+        artifact: "Complete CS336 A1\u2013A5 (or equivalent; in Spring 2026, A5 centres on reasoning RL with GRPO and the RLHF supplement is optional): a pre-trained small LM you then post-train with SFT + DPO.",
         resources: [{ t: "CS336 lectures on YouTube (Stanford Online)", u: "https://www.youtube.com/@stanfordonline" }, { t: "Build a Large Language Model (From Scratch) \u2014 Raschka" }]
       }
     },
     { id: "p5-cs324", ph: "p5", type: "course", layer: "pretrain", t: "Stanford CS324 \u2014 Large Language Models", u: "https://stanford-cs324.github.io/winter2022/" },
-    { id: "p5-6594", ph: "p5", type: "course", layer: "inference", t: "MIT 6.5940 \u2014 TinyML & Efficient Deep Learning (Han)", m: "quantization, pruning, efficient inference", u: "https://hanlab.mit.edu/courses/2024-fall-65940", verify: true },
+    { id: "p5-6594", ph: "p5", type: "course", layer: "inference", t: "MIT 6.5940 \u2014 TinyML & Efficient Deep Learning (Han)", m: "quantization, pruning, efficient inference", u: "https://hanlab.mit.edu/courses/2026-fall-65940" },
     { id: "p5-chip", ph: "p5", type: "book", layer: "evalsci", t: "Designing Machine Learning Systems \u2014 Chip Huyen" },
     { id: "p5-mlops", ph: "p5", type: "course", layer: "evalsci", t: "Chip Huyen \u2014 MLOps guide", u: "https://huyenchip.com/mlops/" },
     {
@@ -1425,7 +1425,7 @@
         after: "Build a small tool-using agent, plant an indirect injection in a document/tool result it reads, and show the attack succeeding; then implement and test one mitigation (e.g. instruction hierarchy, output filtering, or a taint-tracked context)."
       }
     },
-    { id: "tt-owasp", ph: "t-trust", type: "std", t: "OWASP Top 10 for LLM Applications (2025)", m: "the field\u2019s consensus risk checklist \u2014 prompt injection, insecure output handling, excessive agency, and more", u: "https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/" },
+    { id: "tt-owasp-2026", ph: "t-trust", type: "std", t: "OWASP Top 10 for LLM Applications (2026)", m: "the field\u2019s consensus risk checklist \u2014 prompt injection, sensitive information disclosure, excessive agency, and more", u: "https://genai.owasp.org/top-10-for-llm-applications-2026/" },
     {
       id: "tt-dpsgd",
       ph: "t-trust",
@@ -1466,8 +1466,8 @@
     { id: "tc-book", ph: "t-causal", type: "book", t: "Elements of Causal Inference \u2014 Peters, Janzing & Sch\xF6lkopf", m: "free PDF", u: "https://mitpress.mit.edu/9780262037310/elements-of-causal-inference/" },
     { id: "tc-proj", ph: "t-causal", type: "project", t: "Causal case study: DAG \u2192 identification \u2192 estimation \u2192 validity discussion on a real dataset" },
     // ---------------- TRACK: ML systems deep-dive ----------------
-    { id: "ts-6824", ph: "t-sys", type: "course", t: "MIT 6.824 \u2014 Distributed Systems", m: "foundational; the substrate of ML-at-scale", u: "https://pdos.csail.mit.edu/6.824/" },
-    { id: "ts-6594", ph: "t-sys", type: "course", t: "MIT 6.5940 \u2014 Efficient Deep Learning (Han)", u: "https://hanlab.mit.edu/courses/2024-fall-65940", verify: true },
+    { id: "ts-6824", ph: "t-sys", type: "course", t: "MIT 6.5840 (formerly 6.824) \u2014 Distributed Systems", m: "foundational; the substrate of ML-at-scale", u: "https://pdos.csail.mit.edu/6.5840/" },
+    { id: "ts-6594", ph: "t-sys", type: "course", t: "MIT 6.5940 \u2014 Efficient Deep Learning (Han)", u: "https://hanlab.mit.edu/courses/2026-fall-65940" },
     { id: "ts-topics", ph: "t-sys", type: "skill", t: "Own: data pipelines, experiment tracking, mixed precision, kernels, batching, KV caching, monitoring" },
     { id: "ts-flash", ph: "t-sys", type: "paper", cur: "SYSTEMS", seq: "efficient", t: "FlashAttention \u2014 Dao et al. 2022", u: "https://arxiv.org/abs/2205.14135" },
     { id: "ts-zero", ph: "t-sys", type: "paper", cur: "SYSTEMS", seq: "efficient", t: "ZeRO: Memory Optimizations \u2014 Rajbhandari et al. 2019", u: "https://arxiv.org/abs/1910.02054" },
@@ -1509,16 +1509,16 @@
       ph: "t-agent",
       type: "course",
       major: true,
-      t: "Berkeley CS194/194-196/294 \u2014 Large Language Model Agents",
-      m: "Dawn Song et al.; the flagship agents course",
-      u: "https://llmagents-learning.org/sp25",
+      t: "Berkeley CS294/194-196 \u2014 Agentic AI (Fall 2025)",
+      m: "Dawn Song et al.; successor to the LLM Agents series",
+      u: "https://rdi.berkeley.edu/agentic-ai/f25",
       detail: {
         why: "Agents \u2014 systems that let an LLM plan, call tools, and act over multiple steps \u2014 are now how frontier labs actually ship LLM capability (coding agents, research agents, computer-use agents). This is the first course to treat agent design as its own discipline rather than a prompting trick.",
         prereq: "Deep learning core; the LLM/foundation-models phase (Phase 5); comfort calling an LLM API.",
         topics: ["Reasoning & planning (CoT, ReAct, reflection)", "Tool use & function calling", "Memory (working, episodic, long-term)", "Multi-agent collaboration & communication protocols", "Coding agents & computer-use agents", "Retrieval-augmented agents", "Agent evaluation & benchmarks", "Safety, reliability & guardrails for autonomous systems"],
         mastery: ["Implement a ReAct-style agent loop (reason \u2192 act \u2192 observe) from scratch, not via a framework", "Design a tool/function schema an LLM can call reliably, including error handling", "Explain when multi-agent decomposition helps vs. adds coordination overhead and failure surface", "Evaluate an agent by task-success rate over repeated runs, not a single anecdotal trace"],
         artifact: "A tested multi-step agent (own loop, not a black-box framework) that completes a real task via tool use, with logged trajectories and a task-success-rate evaluation over multiple runs.",
-        resources: [{ t: "CS294/194-196 lecture recordings & readings", u: "https://llmagents-learning.org/sp25" }, { t: "Anthropic \u2014 Building Effective Agents", u: "https://www.anthropic.com/engineering/building-effective-agents" }]
+        resources: [{ t: "CS294/194-196 lecture recordings & readings", u: "https://rdi.berkeley.edu/agentic-ai/f25" }, { t: "Earlier offering: LLM Agents (Spring 2025)", u: "https://llmagents-learning.org/sp25" }, { t: "Anthropic \u2014 Building Effective Agents", u: "https://www.anthropic.com/engineering/building-effective-agents" }]
       }
     },
     { id: "tag-cs329a", ph: "t-agent", type: "course", t: "Stanford CS329A \u2014 Self-Improving AI Agents", m: "constitutional AI, verifiers, test-time compute, agentic workflows", u: "https://cs329a.stanford.edu/" },
@@ -1559,7 +1559,7 @@
         after: "Take a multi-agent system you built (or a public one's traces) and classify its failures against the MAST taxonomy; identify which category dominates and what a single-agent redesign would fix vs. not."
       }
     },
-    { id: "tag-contexteng", ph: "t-agent", type: "paper", cur: "FRONTIER", seq: "context-engineering", t: "Context Engineering: From Prompts to Corporate Multi-Agent Architecture \u2014 2026", m: "context as the agent\u2019s operating system: relevance, sufficiency, isolation, economy, provenance", u: "https://arxiv.org/abs/2603.09619" },
+    { id: "tag-contexteng-anthropic", ph: "t-agent", type: "paper", cur: "METHOD", seq: "context-engineering", t: "Effective Context Engineering for AI Agents \u2014 Anthropic Engineering, 2025", m: "context as a finite budget: retrieval on demand, compaction, note-taking and sub-agents", u: "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" },
     { id: "tag-workflow-vs-agent", ph: "t-agent", type: "skill", t: "Own: workflows vs. agents \u2014 prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer, and when to reach for autonomy instead" },
     { id: "tag-toolschema", ph: "t-agent", type: "skill", t: "Own: tool/function-calling schema design \u2014 error surfaces, idempotency, side-effect scoping, and results an LLM can act on reliably" },
     { id: "tag-agentcontext", ph: "t-agent", type: "skill", t: "Own: context engineering for agents \u2014 context-window budgeting, compaction/summarization, working vs. long-term vs. procedural memory, and sub-agent context isolation" },
@@ -1729,7 +1729,7 @@
     { id: "res-azmine", ph: "res", type: "course", t: "azminewasi/online-ml-university", u: "https://github.com/azminewasi/online-ml-university" },
     { id: "res-goodai", ph: "res", type: "course", t: "goodailist.com/repos \u2014 curated repo list", u: "https://goodailist.com/repos" },
     { id: "res-lilog", ph: "res", type: "book", t: "Lilian Weng \u2014 Lil'Log (deep technical posts)", u: "https://lilianweng.github.io/" },
-    { id: "res-pwc", ph: "res", type: "book", t: "Papers with Code + Hugging Face Papers (daily currency)", u: "https://paperswithcode.com/" },
+    { id: "res-pwc", ph: "res", type: "book", t: "Hugging Face Papers \u2014 trending (daily currency)", m: "Papers with Code now redirects here", u: "https://huggingface.co/papers/trending" },
     // ---------------- MODULE: Milestone ladder ----------------
     { id: "ml-m3", ph: "ml", type: "milestone", t: 'Month 3 \u2014 "I understand backprop." From-scratch NumPy net + derivation, public on GitHub' },
     { id: "ml-m6", ph: "ml", type: "milestone", t: 'Month 6 \u2014 "I built a neural net from scratch." micrograd \u2192 makemore \u2192 small nanoGPT' },

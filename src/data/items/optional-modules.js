@@ -95,7 +95,7 @@ const OPTIONAL_MODULES = [
  {id:'res-azmine', ph:'res', type:'course', t:'azminewasi/online-ml-university', u:'https://github.com/azminewasi/online-ml-university'},
  {id:'res-goodai', ph:'res', type:'course', t:'goodailist.com/repos — curated repo list', u:'https://goodailist.com/repos'},
  {id:'res-lilog', ph:'res', type:'book', t:"Lilian Weng — Lil'Log (deep technical posts)", u:'https://lilianweng.github.io/'},
- {id:'res-pwc', ph:'res', type:'book', t:'Papers with Code + Hugging Face Papers (daily currency)', u:'https://paperswithcode.com/'},
+ {id:'res-pwc', ph:'res', type:'book', t:'Hugging Face Papers — trending (daily currency)', m:'Papers with Code now redirects here', u:'https://huggingface.co/papers/trending'},
 
  // ---------------- MODULE: Milestone ladder ----------------
  {id:'ml-m3', ph:'ml', type:'milestone', t:'Month 3 — "I understand backprop." From-scratch NumPy net + derivation, public on GitHub'},
