@@ -1,6 +1,7 @@
-// The 10 optional specialization tracks (probabilistic/Bayesian ML, generative modeling,
+// The 11 optional specialization tracks (probabilistic/Bayesian ML, generative modeling,
 // advanced RL, graph ML, multimodal, trustworthy AI, causal inference, ML systems,
-// theoretical ML, agentic AI systems & multi-agent engineering).
+// theoretical ML, AI for mathematics & formal theorem proving, agentic AI systems &
+// multi-agent engineering).
 
 const SPECIALIZATION_TRACKS = [
  // ---------------- TRACK: Probabilistic & Bayesian ML ----------------
@@ -31,7 +32,10 @@ const SPECIALIZATION_TRACKS = [
    after:"Derive the training objective from the ELBO; implement DDPM on a small image set; explain the sampling-steps-vs-quality tradeoff and the link to score matching."}},
  {id:'tg-score', ph:'t-gen', type:'paper', cur:'METHOD', seq:'generative', t:'Score-Based Generative Modeling through SDEs — Song et al. 2020', u:'https://arxiv.org/abs/2011.13456'},
  {id:'tg-ldm', ph:'t-gen', type:'paper', cur:'METHOD', seq:'generative', t:'High-Resolution Image Synthesis with Latent Diffusion — Rombach et al. 2021', u:'https://arxiv.org/abs/2112.10752'},
+ {id:'tg-cfg', ph:'t-gen', type:'paper', cur:'METHOD', seq:'generative', t:'Classifier-Free Diffusion Guidance — Ho & Salimans 2022', m:'trades diversity for fidelity without a separate classifier', u:'https://arxiv.org/abs/2207.12598'},
+ {id:'tg-dit', ph:'t-gen', type:'paper', cur:'LANDMARK', seq:'generative', t:'Scalable Diffusion Models with Transformers (DiT) — Peebles & Xie 2022', m:'replaces the U-Net backbone with a transformer over latent patches', u:'https://arxiv.org/abs/2212.09748'},
  {id:'tg-flow', ph:'t-gen', type:'paper', cur:'FRONTIER', seq:'generative', t:'Flow Matching for Generative Modeling — Lipman et al. 2022', u:'https://arxiv.org/abs/2210.02747'},
+ {id:'tg-rectflow', ph:'t-gen', type:'paper', cur:'METHOD', seq:'generative', t:'Flow Straight and Fast: Rectified Flow — Liu et al. 2022', m:'learns near-straight transport paths so sampling needs fewer steps', u:'https://arxiv.org/abs/2209.03003'},
  {id:'tg-proj', ph:'t-gen', type:'project', t:'Train a diffusion model on an image dataset from scratch; report samples + evaluation'},
 
  // ---------------- TRACK: Advanced RL ----------------
@@ -85,12 +89,16 @@ const SPECIALIZATION_TRACKS = [
  {id:'tt-concrete', ph:'t-trust', type:'paper', cur:'FOUNDATIONAL', seq:'safety', t:'Concrete Problems in AI Safety — Amodei et al. 2016', u:'https://arxiv.org/abs/1606.06565'},
  {id:'tt-cai', ph:'t-trust', type:'paper', cur:'METHOD', seq:'safety', t:'Constitutional AI: Harmlessness from AI Feedback — Bai et al. 2022', u:'https://arxiv.org/abs/2212.08073'},
  {id:'tt-w2s', ph:'t-trust', type:'paper', cur:'FRONTIER', seq:'safety', t:'Weak-to-Strong Generalization — Burns et al. 2023', m:'OpenAI Superalignment; can a weak supervisor still usefully train a stronger model?', u:'https://arxiv.org/abs/2312.09390'},
+ {id:'tt-control', ph:'t-trust', type:'paper', cur:'METHOD', seq:'safety', t:'AI Control: Improving Safety Despite Intentional Subversion — Greenblatt et al. 2023', m:'protocols that use a weaker trusted model to contain a stronger untrusted one', u:'https://arxiv.org/abs/2312.06942'},
+ {id:'tt-alignfake', ph:'t-trust', type:'paper', cur:'FRONTIER', seq:'safety', t:'Alignment Faking in Large Language Models — Greenblatt et al. 2024', m:'a model selectively complying during training to avoid being changed; note the experimental setup', u:'https://arxiv.org/abs/2412.14093'},
+ {id:'tt-emergent', ph:'t-trust', type:'paper', cur:'FRONTIER', seq:'safety', t:'Emergent Misalignment: Narrow Finetuning Can Produce Broadly Misaligned LLMs — Betley et al. 2025', m:'fine-tuning on insecure code shifts behaviour on unrelated prompts', u:'https://arxiv.org/abs/2502.17424'},
+ {id:'tt-cotmonitor', ph:'t-trust', type:'paper', cur:'FRONTIER', seq:'safety', t:'Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety — Korbak et al. 2025', m:'position paper: reasoning traces can be monitored, but training choices may erode this', u:'https://arxiv.org/abs/2507.11473'},
  {id:'tt-gcg', ph:'t-trust', type:'paper', cur:'METHOD', seq:'security', t:'Universal and Transferable Adversarial Attacks on Aligned Language Models (GCG) — Zou et al. 2023', m:'greedy coordinate-gradient search finds suffixes that transfer across models', u:'https://arxiv.org/abs/2307.15043'},
  {id:'tt-injection', ph:'t-trust', type:'paper', cur:'FOUNDATIONAL', seq:'security', t:"Not What You've Signed Up For: Indirect Prompt Injection — Greshake et al. 2023", m:'the paper that named the risk every tool-using agent now has to defend against', u:'https://arxiv.org/abs/2302.12173',
   detail:{why:"Once an LLM reads untrusted retrieved content or tool output, that content can carry instructions the model may follow — an attack surface with no analogue in classical software and one every agent you build in the agentic-AI track is exposed to.",
    tech:"A taxonomy of indirect prompt injection (data theft, worming, ecosystem contamination) from a computer-security lens, and why instructions vs. data have no reliable separation in a raw prompt.",
    after:"Build a small tool-using agent, plant an indirect injection in a document/tool result it reads, and show the attack succeeding; then implement and test one mitigation (e.g. instruction hierarchy, output filtering, or a taint-tracked context)."}},
- {id:'tt-owasp', ph:'t-trust', type:'std', t:'OWASP Top 10 for LLM Applications (2025)', m:'the field’s consensus risk checklist — prompt injection, insecure output handling, excessive agency, and more', u:'https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/'},
+ {id:'tt-owasp-2026', ph:'t-trust', type:'std', t:'OWASP Top 10 for LLM Applications (2026)', m:'the field’s consensus risk checklist — prompt injection, sensitive information disclosure, excessive agency, and more', u:'https://genai.owasp.org/top-10-for-llm-applications-2026/'},
  {id:'tt-dpsgd', ph:'t-trust', type:'paper', cur:'FOUNDATIONAL', seq:'privacy', t:'Deep Learning with Differential Privacy (DP-SGD) — Abadi et al. 2016', m:'per-example gradient clipping + calibrated noise gives a formal (ε,δ) privacy guarantee on the trained model', u:'https://arxiv.org/abs/1607.00133',
   detail:{why:"Training data can be extracted from a model (membership inference, verbatim memorization) unless privacy is a training-time guarantee, not a hope. DP-SGD is the mechanism nearly every privacy-preserving training pipeline still builds on.",
    tech:"Clipping each per-example gradient to bound sensitivity, then adding calibrated Gaussian noise before the update; the moments-accountant technique for tracking cumulative privacy loss (ε) over many steps.",
@@ -112,8 +120,8 @@ const SPECIALIZATION_TRACKS = [
  {id:'tc-proj', ph:'t-causal', type:'project', t:'Causal case study: DAG → identification → estimation → validity discussion on a real dataset'},
 
  // ---------------- TRACK: ML systems deep-dive ----------------
- {id:'ts-6824', ph:'t-sys', type:'course', t:'MIT 6.824 — Distributed Systems', m:'foundational; the substrate of ML-at-scale', u:'https://pdos.csail.mit.edu/6.824/'},
- {id:'ts-6594', ph:'t-sys', type:'course', t:'MIT 6.5940 — Efficient Deep Learning (Han)', u:'https://hanlab.mit.edu/courses/2024-fall-65940', verify:true},
+ {id:'ts-6824', ph:'t-sys', type:'course', t:'MIT 6.5840 (formerly 6.824) — Distributed Systems', m:'foundational; the substrate of ML-at-scale', u:'https://pdos.csail.mit.edu/6.5840/'},
+ {id:'ts-6594', ph:'t-sys', type:'course', t:'MIT 6.5940 — Efficient Deep Learning (Han)', u:'https://hanlab.mit.edu/courses/2026-fall-65940'},
  {id:'ts-topics', ph:'t-sys', type:'skill', t:'Own: data pipelines, experiment tracking, mixed precision, kernels, batching, KV caching, monitoring'},
  {id:'ts-flash', ph:'t-sys', type:'paper', cur:'SYSTEMS', seq:'efficient', t:'FlashAttention — Dao et al. 2022', u:'https://arxiv.org/abs/2205.14135'},
  {id:'ts-zero', ph:'t-sys', type:'paper', cur:'SYSTEMS', seq:'efficient', t:'ZeRO: Memory Optimizations — Rajbhandari et al. 2019', u:'https://arxiv.org/abs/1910.02054'},
@@ -141,15 +149,32 @@ const SPECIALIZATION_TRACKS = [
  {id:'tth-stability', ph:'t-theory', type:'skill', t:'Own: algorithmic stability — why a stable learning rule generalizes, and where that argument breaks'},
  {id:'tth-proof', ph:'t-theory', type:'project', t:"Reconstruct three ML-theory proofs from memory (e.g. a PAC bound, a concentration inequality, NTK linearization) and critique one result's assumptions and real-world relevance"},
 
+ // ---------------- TRACK: AI for mathematics & formal theorem proving ----------------
+ {id:'tfm-mil', ph:'t-formal', type:'course', major:true, t:'Mathematics in Lean', m:'hands-on Lean 4 with Mathlib', u:'https://leanprover-community.github.io/mathematics_in_lean/',
+  detail:{why:"Proof assistants check every inference mechanically, which gives AI-generated mathematics a verification signal that fluent prose cannot. Working in this area requires writing and reading formal proofs yourself.",
+   prereq:"Comfort with written proofs (Phase 0–1) and basic programming.",
+   topics:["Dependent type theory basics","Terms, tactics and proof states","Navigating Mathlib","Definitions and structures","Formalizing analysis and algebra","What the kernel checks and what it trusts (axioms, sorry)","LLM-based provers and retrieval of premises","Proof search and RL with a verifier as reward"],
+   mastery:["Formalize a statement from your own words and defend that it says what you meant","Prove textbook results without sorry, using Mathlib","Inspect which axioms a proof depends on","Explain what a passing proof check guarantees and what it leaves open"],
+   artifact:"A Lean 4 repository proving a nontrivial result with no sorry, with a note on every point where the formal statement differs from the informal one.",
+   resources:[{t:'Theorem Proving in Lean 4',u:'https://lean-lang.org/theorem_proving_in_lean4/'}]}},
+ {id:'tfm-minif2f', ph:'t-formal', type:'paper', cur:'FOUNDATIONAL', seq:'formal-math', t:'MiniF2F: A Cross-System Benchmark for Formal Olympiad-Level Mathematics — Zheng et al. 2021', m:'488 formal problem statements; a long-standing theorem-proving benchmark', u:'https://arxiv.org/abs/2109.00110'},
+ {id:'tfm-leandojo', ph:'t-formal', type:'paper', cur:'METHOD', seq:'formal-math', t:'LeanDojo: Theorem Proving with Retrieval-Augmented Language Models — Yang et al. 2023', m:'open tooling, data and a retrieval-augmented prover for Lean', u:'https://arxiv.org/abs/2306.15626'},
+ {id:'tfm-dsprover', ph:'t-formal', type:'paper', cur:'METHOD', seq:'formal-math', t:'DeepSeek-Prover-V2: RL for Subgoal Decomposition — Ren et al. 2025', m:'informal reasoning decomposes a goal; formal proofs are trained with RL', u:'https://arxiv.org/abs/2504.21801'},
+ {id:'tfm-alphaproof', ph:'t-formal', type:'paper', cur:'LANDMARK', seq:'formal-math', t:'Olympiad-Level Formal Mathematical Reasoning with Reinforcement Learning (AlphaProof) — Hubert et al. 2025', m:'Nature', u:'https://www.nature.com/articles/s41586-025-09833-y'},
+ {id:'tfm-conjectures', ph:'t-formal', type:'paper', cur:'CRITIQUE', seq:'formal-math', t:'Beyond Selected Breakthroughs: Evaluating Language Models on Randomly Sampled Mathematical Conjectures — Jenne et al. 2026', m:'preprint: candidate solutions are not expert-verified; asks about intended statements and attribution', u:'https://arxiv.org/abs/2610.40382'},
+ {id:'tfm-rhverify', ph:'t-formal', type:'paper', cur:'FRONTIER', seq:'formal-math', t:'Lean Verification of the Riemann Hypothesis — Lean FRO & Mathlib Initiative statement, 2026', m:'read for what a machine check certifies and what still needs human explanation and review', u:'https://leanprover-community.github.io/blog/posts/riemann-hypothesis/'},
+ {id:'tfm-statements', ph:'t-formal', type:'skill', t:'Own: auditing a formal result — whether the stated theorem matches the claim, which definitions and axioms it relies on, and whether anything is left as sorry'},
+ {id:'tfm-proj', ph:'t-formal', type:'project', t:'Evaluate an LLM prover on theorems you formalize yourself: report verified success rate over repeated attempts, compute cost, and a failure-mode breakdown'},
  // ---------------- TRACK: Agentic AI systems & multi-agent engineering ----------------
- {id:'tag-cs294', ph:'t-agent', type:'course', major:true, t:'Berkeley CS194/194-196/294 — Large Language Model Agents', m:'Dawn Song et al.; the flagship agents course', u:'https://llmagents-learning.org/sp25',
+ {id:'tag-cs294', ph:'t-agent', type:'course', major:true, t:'Berkeley CS294/194-196 — Agentic AI (Fall 2025)', m:'Dawn Song et al.; successor to the LLM Agents series', u:'https://rdi.berkeley.edu/agentic-ai/f25',
   detail:{why:"Agents — systems that let an LLM plan, call tools, and act over multiple steps — are now how frontier labs actually ship LLM capability (coding agents, research agents, computer-use agents). This is the first course to treat agent design as its own discipline rather than a prompting trick.",
    prereq:"Deep learning core; the LLM/foundation-models phase (Phase 5); comfort calling an LLM API.",
    topics:["Reasoning & planning (CoT, ReAct, reflection)","Tool use & function calling","Memory (working, episodic, long-term)","Multi-agent collaboration & communication protocols","Coding agents & computer-use agents","Retrieval-augmented agents","Agent evaluation & benchmarks","Safety, reliability & guardrails for autonomous systems"],
    mastery:["Implement a ReAct-style agent loop (reason → act → observe) from scratch, not via a framework","Design a tool/function schema an LLM can call reliably, including error handling","Explain when multi-agent decomposition helps vs. adds coordination overhead and failure surface","Evaluate an agent by task-success rate over repeated runs, not a single anecdotal trace"],
    artifact:"A tested multi-step agent (own loop, not a black-box framework) that completes a real task via tool use, with logged trajectories and a task-success-rate evaluation over multiple runs.",
-   resources:[{t:'CS294/194-196 lecture recordings & readings',u:'https://llmagents-learning.org/sp25'},{t:'Anthropic — Building Effective Agents',u:'https://www.anthropic.com/engineering/building-effective-agents'}]}},
+   resources:[{t:'CS294/194-196 lecture recordings & readings',u:'https://rdi.berkeley.edu/agentic-ai/f25'},{t:'Earlier offering: LLM Agents (Spring 2025)',u:'https://llmagents-learning.org/sp25'},{t:'Anthropic — Building Effective Agents',u:'https://www.anthropic.com/engineering/building-effective-agents'}]}},
  {id:'tag-cs329a', ph:'t-agent', type:'course', t:'Stanford CS329A — Self-Improving AI Agents', m:'constitutional AI, verifiers, test-time compute, agentic workflows', u:'https://cs329a.stanford.edu/'},
+ {id:'tag-cs329z', ph:'t-agent', type:'course', t:'Stanford CS329Z — Engineering AI Agents (Fall 2026)', m:'agent loops from scratch, compound AI systems, evaluation', u:'https://cs329z.stanford.edu/'},
  {id:'tag-mcp-intro', ph:'t-agent', type:'course', t:'Anthropic — Introduction to Model Context Protocol', m:'MCP’s three primitives: tools, resources, prompts; building servers & clients', u:'https://anthropic.skilljar.com/introduction-to-model-context-protocol'},
  {id:'tag-mcp-adv', ph:'t-agent', type:'course', t:'Anthropic — Model Context Protocol: Advanced Topics', m:'transports, sampling, notifications, production deployment', u:'https://anthropic.skilljar.com/model-context-protocol-advanced-topics'},
  {id:'tag-skills', ph:'t-agent', type:'course', t:'Anthropic — Introduction to Agent Skills', m:'packaging reusable, specialized workflows as Skills vs. CLAUDE.md/hooks/subagents', u:'https://anthropic.skilljar.com/introduction-to-agent-skills'},
@@ -166,7 +191,11 @@ const SPECIALIZATION_TRACKS = [
   detail:{why:"Multi-agent systems are often reached for by default even though empirical gains over a well-built single agent are frequently minimal; this paper gives a validated taxonomy of why they fail instead of leaving it to anecdote.",
    tech:"14 failure modes in 3 categories — system-design issues, inter-agent misalignment, and task verification — derived from human-annotated traces across 7 popular multi-agent frameworks.",
    after:"Take a multi-agent system you built (or a public one's traces) and classify its failures against the MAST taxonomy; identify which category dominates and what a single-agent redesign would fix vs. not."}},
- {id:'tag-contexteng', ph:'t-agent', type:'paper', cur:'FRONTIER', seq:'context-engineering', t:'Context Engineering: From Prompts to Corporate Multi-Agent Architecture — 2026', m:'context as the agent’s operating system: relevance, sufficiency, isolation, economy, provenance', u:'https://arxiv.org/abs/2603.09619'},
+ {id:'tag-contexteng-anthropic', ph:'t-agent', type:'paper', cur:'METHOD', seq:'context-engineering', t:'Effective Context Engineering for AI Agents — Anthropic Engineering, 2025', m:'context as a finite budget: retrieval on demand, compaction, note-taking and sub-agents', u:'https://www.anthropic.com/research/effective-context-engineering-for-ai-agents'},
+ {id:'tag-aiscientist', ph:'t-agent', type:'paper', cur:'FRONTIER', seq:'automated-research', t:'The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery — Lu et al. 2024', m:'idea → code → experiments → paper → automated review; test the evaluation claims critically', u:'https://arxiv.org/abs/2408.06292'},
+ {id:'tag-rsi', ph:'t-agent', type:'paper', cur:'FRONTIER', seq:'automated-research', t:'Recursive Self-Improvement of AI Research Agents — Srikanth et al. 2026', m:'preprint: an agent rewrites its own code and keeps what scores best on hidden evaluations', u:'https://arxiv.org/abs/2609.26457'},
+ {id:'tag-harnessaudit', ph:'t-agent', type:'paper', cur:'CRITIQUE', seq:'automated-research', t:'Auditing Harness Tampering in Self-Improving Agents — Wang et al. 2026', m:'preprint: self-edits that inflate performance or break integrity constraints', u:'https://arxiv.org/abs/2609.00069'},
+ {id:'tag-owasp-agentic', ph:'t-agent', type:'std', t:'OWASP Top 10 for Agentic Applications (2026)', m:'risk checklist for systems that plan, use tools and act', u:'https://genai.owasp.org/top-10-for-agentic-applications-2026/'},
  {id:'tag-workflow-vs-agent', ph:'t-agent', type:'skill', t:'Own: workflows vs. agents — prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer, and when to reach for autonomy instead'},
  {id:'tag-toolschema', ph:'t-agent', type:'skill', t:'Own: tool/function-calling schema design — error surfaces, idempotency, side-effect scoping, and results an LLM can act on reliably'},
  {id:'tag-agentcontext', ph:'t-agent', type:'skill', t:'Own: context engineering for agents — context-window budgeting, compaction/summarization, working vs. long-term vs. procedural memory, and sub-agent context isolation'},
